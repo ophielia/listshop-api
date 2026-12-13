@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.23.0]  - December 2026
+### Changed
+- Upgrade to SpringBoot 4.2.0
+
 ## [1.22.1]  - November 2026
 ### Fixed
 - list generation error

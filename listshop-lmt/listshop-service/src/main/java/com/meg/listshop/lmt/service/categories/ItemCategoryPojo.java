@@ -1,8 +1,14 @@
+/*
+ * The List Shop
+ *
+ * Copyright (c) 2026.
+ */
+
 package com.meg.listshop.lmt.service.categories;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.meg.listshop.lmt.api.model.CategoryType;
+import com.meg.listshop.lmt.api.model.CategoryRole;
 import com.meg.listshop.lmt.api.model.Item;
 import com.meg.listshop.lmt.data.entity.ListItemEntity;
 
@@ -34,13 +40,13 @@ public class ItemCategoryPojo extends AbstractCategory {
         super(name);
     }
 
-    public ItemCategoryPojo(String name, Long id, CategoryType categoryType) {
+    public ItemCategoryPojo(String name, Long id, CategoryRole categoryType) {
         super(name, id);
         this.categoryType = categoryType.name();
     }
 
 
-    public ItemCategoryPojo(String name, Long id, Integer displayOrder, CategoryType categoryType) {
+    public ItemCategoryPojo(String name, Long id, Integer displayOrder, CategoryRole categoryType) {
         super(id, name, displayOrder);
         this.categoryType = categoryType.name();
     }

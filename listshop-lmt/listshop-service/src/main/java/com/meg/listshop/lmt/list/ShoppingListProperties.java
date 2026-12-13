@@ -1,6 +1,12 @@
+/*
+ * The List Shop
+ *
+ * Copyright (c) 2026.
+ */
+
 package com.meg.listshop.lmt.list;
 
-import com.meg.listshop.lmt.api.model.CategoryType;
+import com.meg.listshop.lmt.api.model.CategoryRole;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
@@ -24,8 +30,8 @@ public class ShoppingListProperties {
     private Integer highlightIdAndSort = -1;
     private final Integer highlightListIdAndSort = -3;
     private final Long defaultIdAndSort = 800L;
-    private Map<CategoryType, String> nameMapByType = null;
-    private Map<CategoryType, Long> idMapByType = null;
+    private Map<CategoryRole, String> nameMapByType = null;
+    private Map<CategoryRole, Long> idMapByType = null;
 
     public String getTestValue() {
         return testValue;
@@ -96,7 +102,7 @@ public class ShoppingListProperties {
         this.highlightIdAndSort = highlightIdAndSort;
     }
 
-    public String getCategoryNameByType(CategoryType categoryType) {
+    public String getCategoryNameByType(CategoryRole categoryType) {
         if (nameMapByType == null) {
             createNameMapByType();
         }
@@ -107,12 +113,12 @@ public class ShoppingListProperties {
     }
 
     private void createNameMapByType() {
-        nameMapByType = new EnumMap<CategoryType, String>(CategoryType.class);
-        nameMapByType.put(CategoryType.Frequent, getFrequentCategoryName());
-        nameMapByType.put(CategoryType.UnCategorized, getUncategorizedCategoryName());
+        nameMapByType = new EnumMap<CategoryRole, String>(CategoryRole.class);
+        nameMapByType.put(CategoryRole.Frequent, getFrequentCategoryName());
+        nameMapByType.put(CategoryRole.UnCategorized, getUncategorizedCategoryName());
     }
 
-    public Long getIdAndSortByType(CategoryType categoryType) {
+    public Long getIdAndSortByType(CategoryRole categoryType) {
         if (idMapByType == null) {
             createIdMapByType();
         }
@@ -123,11 +129,11 @@ public class ShoppingListProperties {
     }
 
     private void createIdMapByType() {
-        idMapByType = new EnumMap<CategoryType, Long>(CategoryType.class);
-        idMapByType.put(CategoryType.Frequent, getFrequentIdAndSortAsLong());
-        idMapByType.put(CategoryType.UnCategorized, getUncategorizedIdAndSortAsLong());
-        idMapByType.put(CategoryType.Highlight, getHighlightIdAndSortAsLong());
-        idMapByType.put(CategoryType.HighlightList, getHighlightListIdAndSortAsLong());
+        idMapByType = new EnumMap<CategoryRole, Long>(CategoryRole.class);
+        idMapByType.put(CategoryRole.Frequent, getFrequentIdAndSortAsLong());
+        idMapByType.put(CategoryRole.UnCategorized, getUncategorizedIdAndSortAsLong());
+        idMapByType.put(CategoryRole.Highlight, getHighlightIdAndSortAsLong());
+        idMapByType.put(CategoryRole.HighlightList, getHighlightListIdAndSortAsLong());
     }
 
 
