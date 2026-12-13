@@ -9,6 +9,9 @@ All notable changes to this project will be documented in this file.
 ### Added
 - CategoryType for categoriew
 
+### Fixed
+- lists generated from meal plan have unique names
+
 ## [1.22.1]  - November 2026
 ### Fixed
 - list generation error
