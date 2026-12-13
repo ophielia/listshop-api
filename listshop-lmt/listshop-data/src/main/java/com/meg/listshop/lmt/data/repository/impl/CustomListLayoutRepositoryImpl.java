@@ -79,6 +79,7 @@ public class CustomListLayoutRepositoryImpl implements CustomListLayoutRepositor
                     copy.setLayoutId(category.getLayoutId());
                     copy.setDisplayOrder(category.getDisplayOrder());
                     copy.setDefault(category.getDefault());
+                    copy.setCategoryType(category.getCategoryType());
                     copy.setTags(new HashSet<>());
                     categoriesMap.put(categoryId, copy);
                 }

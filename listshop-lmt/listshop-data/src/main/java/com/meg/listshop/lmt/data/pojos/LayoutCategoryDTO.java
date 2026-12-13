@@ -6,6 +6,7 @@
 
 package com.meg.listshop.lmt.data.pojos;
 
+import com.meg.listshop.common.CategoryType;
 import com.meg.listshop.lmt.data.CategoryTagMapping;
 import com.meg.listshop.lmt.data.entity.ListLayoutCategoryEntity;
 
@@ -25,6 +26,8 @@ public class LayoutCategoryDTO {
 
     private Long linkedCategoryId;
 
+    private CategoryType categoryType;
+
     private List<CategoryTagMapping> tags = new ArrayList<>();
 
 
@@ -34,6 +37,7 @@ public class LayoutCategoryDTO {
         this.isDefault = listLayoutCategoryEntity.getDefault();
         this.displayOrder = listLayoutCategoryEntity.getDisplayOrder();
         this.linkedCategoryId = listLayoutCategoryEntity.getLinkedCategoryId();
+        this.categoryType = listLayoutCategoryEntity.getCategoryType();
     }
 
     public LayoutCategoryDTO(Long categoryId, String categoryName, Boolean isDefault, Integer displayOrder, Long linkedCategoryId) {
@@ -42,6 +46,15 @@ public class LayoutCategoryDTO {
         this.isDefault = isDefault;
         this.displayOrder = displayOrder;
         this.linkedCategoryId = linkedCategoryId;
+    }
+
+    public LayoutCategoryDTO(Long categoryId, String categoryName, Boolean isDefault, Integer displayOrder, Long linkedCategoryId, String categoryType) {
+        this.categoryId = categoryId;
+        this.categoryName = categoryName;
+        this.isDefault = isDefault;
+        this.displayOrder = displayOrder;
+        this.linkedCategoryId = linkedCategoryId;
+        this.categoryType = categoryType != null ? CategoryType.valueOf(categoryType) : null;
     }
 
     public Long getCategoryId() {
@@ -62,6 +75,14 @@ public class LayoutCategoryDTO {
 
     public Long getLinkedCategoryId() {
         return linkedCategoryId;
+    }
+
+    public CategoryType getCategoryType() {
+        return categoryType;
+    }
+
+    public void setCategoryType(CategoryType categoryType) {
+        this.categoryType = categoryType;
     }
 
     public List<CategoryTagMapping> getTags() {

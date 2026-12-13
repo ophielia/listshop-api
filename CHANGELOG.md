@@ -6,6 +6,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Upgrade to SpringBoot 4.2.0
 
+### Added
+- CategoryType for categoriew
+
 ## [1.22.1]  - November 2026
 ### Fixed
 - list generation error
