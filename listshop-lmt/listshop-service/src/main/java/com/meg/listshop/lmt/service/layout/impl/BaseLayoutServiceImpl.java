@@ -195,6 +195,7 @@ public class BaseLayoutServiceImpl {
         category.setName(categoryTemplate.getName());
         category.setDisplayOrder(categoryTemplate.getDisplayOrder());
         category.setLinkedCategoryId(categoryTemplate.getId());
+        category.setCategoryType(categoryTemplate.getCategoryType());
         ListLayoutCategoryEntity savedCategory = categoryRepository.save(category);
         layout.addCategory(savedCategory);
         return savedCategory;

@@ -91,7 +91,7 @@ COPY public.list_category (category_id, name, layout_id, display_order, is_defau
 8	Dry	5	8	\N	DRY
 9	Other	5	9	\N	OTHER
 10	Frozen	5	10	\N	FROZEN
-1041	Not (yet) categorized	5	999	t	UNDEFINED
+1041	Not (yet) categorized	5	999	t	UNSPECIFIED
 \.
 
 
