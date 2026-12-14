@@ -213,6 +213,7 @@ public class V2ModelMapper {
         return new ShoppingListCategory(String.valueOf(categoryDTO.getCategoryId()),
                 categoryDTO.getName(),
                 categoryDTO.getDisplayOrder(),
+                categoryDTO.getCategoryType().name(),
                 listCategories);
     }
 

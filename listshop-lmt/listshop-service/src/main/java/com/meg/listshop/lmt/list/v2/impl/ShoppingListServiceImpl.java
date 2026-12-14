@@ -523,7 +523,7 @@ public class ShoppingListServiceImpl extends BaseShoppingListService implements 
         standardCategories.stream()
                 .filter(category -> !categoryMap.containsKey(toTrimmedLower(category.getName())))
                 .forEach(category -> categoryMap.put(toTrimmedLower(category.getName()),
-                        new CategoryDTO(category.getId(), category.getName(), category.getDisplayOrder())));
+                        new CategoryDTO(category.getId(), category.getName(), category.getDisplayOrder(), category.getCategoryType())));
         return categoryMap;
     }
 
@@ -540,7 +540,7 @@ public class ShoppingListServiceImpl extends BaseShoppingListService implements 
             return new HashMap<>();
         }
         return layoutCategories.stream()
-                .map(category -> new CategoryDTO(category.getId(), category.getName(), category.getDisplayOrder()))
+                .map(category -> new CategoryDTO(category.getId(), category.getName(), category.getDisplayOrder(), category.getCategoryType()))
                 .collect(Collectors.toMap(CategoryDTO::getComparisonName, Function.identity()));
     }
 

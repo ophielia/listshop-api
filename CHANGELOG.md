@@ -7,7 +7,8 @@ All notable changes to this project will be documented in this file.
 - Upgrade to SpringBoot 4.2.0
 
 ### Added
-- CategoryType for categoriew
+- CategoryType for categories in database
+- 'category_type' exposed in v2 endpoints
 
 ### Fixed
 - lists generated from meal plan have unique names

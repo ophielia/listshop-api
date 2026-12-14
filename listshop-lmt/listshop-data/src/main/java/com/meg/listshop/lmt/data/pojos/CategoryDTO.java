@@ -6,7 +6,7 @@
 
 package com.meg.listshop.lmt.data.pojos;
 
-import com.meg.listshop.lmt.data.entity.ListItemEntity;
+import com.meg.listshop.common.CategoryType;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -18,12 +18,18 @@ public class CategoryDTO {
     private Long categoryId;
     private String name;
     private Integer displayOrder;
+    private final CategoryType categoryType;
     private List<ListItemDTO> items;
 
-    public CategoryDTO(Long categoryId, String name, Integer displayOrder) {
+    public CategoryDTO(Long categoryId, String name, Integer displayOrder, CategoryType categoryType) {
         this.categoryId = categoryId;
         this.name = name;
         this.displayOrder = displayOrder;
+        this.categoryType = categoryType;
+    }
+
+    public CategoryType getCategoryType() {
+        return categoryType;
     }
 
     public Long getCategoryId() {

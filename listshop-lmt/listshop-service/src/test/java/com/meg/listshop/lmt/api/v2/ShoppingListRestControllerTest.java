@@ -107,6 +107,9 @@ class ShoppingListRestControllerTest {
         Long standardLayoutListId = 90909090L;
 
         ShoppingList standardLayoutList = retrieveList(dadStarterJwtToken, standardLayoutListId);
+        Assertions.assertEquals("DRY", standardLayoutList.getCategories().stream()
+                .filter(category -> "Dry".equals(category.getName()))
+                .findFirst().orElseThrow().getCategoryType());
         Map<String, ShoppingListItem> standardResultMap = standardLayoutList.getCategories().stream()
                 .flatMap(c -> c.getItems().stream())
                 .collect(Collectors.toMap(item -> item.getTag().getTagId(), Function.identity()));
@@ -125,11 +128,11 @@ class ShoppingListRestControllerTest {
         Assertions.assertNotEquals(standardLayoutList.getCategories().size(), customLayoutList.getCategories().size(), "category count should not be equal.");
         // custom
         Assertions.assertEquals(3, customLayoutList.getCategories().size(), "custom should have 3 categories");
-        Optional<ShoppingListCategory> specialCategory = customLayoutList.getCategories().stream()
-                .filter(c -> c.getName().equals("Special")).findFirst();
-        Assertions.assertTrue(specialCategory.isPresent(), "on category should be called 'Special'");
-        Assertions.assertEquals(1, specialCategory.get().getItems().size(), "special contains one item");
-        ShoppingListItem tomatoes = specialCategory.get().getItems().get(0);
+        ShoppingListCategory specialCategory = customLayoutList.getCategories().stream()
+                .filter(c -> c.getName().equals("Special")).findFirst().orElseThrow();
+        Assertions.assertEquals("DRINKS", specialCategory.getCategoryType());
+        Assertions.assertEquals(1, specialCategory.getItems().size(), "special contains one item");
+        ShoppingListItem tomatoes = specialCategory.getItems().get(0);
         Assertions.assertEquals("tomatoes", tomatoes.getTag().getName(), "tomatoes are tomatoes");
     }
 
@@ -1565,6 +1568,7 @@ class ShoppingListRestControllerTest {
                     .when()
                     .get("/v2/shoppinglist/mostrecent")
                     .then()
+                    .body("categories.find { it.name == 'Produce' }.category_type", Matchers.equalTo("PRODUCE"))
                     .statusCode(200)
                     .contentType(ContentType.JSON)
                     .body("list_id", Matchers.equalTo(testId.toString()))
