@@ -29,7 +29,7 @@
         <springdoc.version>3.2.1</springdoc.version>
         <!-- Keep plugin dependencies aligned with spring-boot-dependencies. -->
         <flyway.version>12.11.0</flyway.version>
-        <postgresql.version>42.7.14</postgresql.version>
+        <postgresql.version>42.7.15</postgresql.version>
     </properties>
 
     <dependencyManagement>
