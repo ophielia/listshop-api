@@ -34,3 +34,7 @@ nbdist/
 /-
 /pom.xml.versionsBackup
 /graphify-out/
+/.junie/plans/add-crossed-off-count-test.md
+/.junie/plans/make-category-enum-ls-2670.md
+/.junie/plans/migrate-setup-java-v5-develop-build.md
+/.junie/plans/persist-category-type-ls-2627.md

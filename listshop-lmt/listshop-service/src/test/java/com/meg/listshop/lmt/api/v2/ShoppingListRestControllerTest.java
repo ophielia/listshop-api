@@ -1142,6 +1142,7 @@ class ShoppingListRestControllerTest {
                 .get("/v2/shoppinglist/" + listId)
                 .then()
                 .statusCode(200)
+                .body("categories.category_type", Matchers.everyItem(Matchers.notNullValue()))
                 .extract()
                 .as(ShoppingList.class);
         return shoppingList;
@@ -1597,7 +1598,10 @@ class ShoppingListRestControllerTest {
                     .statusCode(200)
                     .contentType(ContentType.JSON)
                     .body("list_id", Matchers.isA(String.class))
-                    .body("list_id", Matchers.equalTo(String.valueOf(testId)));
+                    .body("list_id", Matchers.equalTo(String.valueOf(testId)))
+                    .body("categories", Matchers.hasSize(Matchers.greaterThan(0)))
+                    .body("categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
+
         }
 
         @Test
@@ -1625,6 +1629,7 @@ class ShoppingListRestControllerTest {
                     .body("list_id", Matchers.equalTo(String.valueOf(testId)))
                     .body("categories", Matchers.hasSize(2))
                     .body("categories.name", Matchers.hasItems("Produce"))
+                    .body("categories.find { it.name == 'Produce' }.category_type", Matchers.equalTo("PRODUCE"))
                     .body("categories[0].items", Matchers.hasSize(5))
                     .body("categories[0].items[0].tag.tag_id", Matchers.equalTo("500"))
                     .body("categories[0].items[0].tag.name", Matchers.equalTo("tag1"))
@@ -1829,7 +1834,8 @@ class ShoppingListRestControllerTest {
                     .when()
                     .put(url)
                     .then()
-                    .statusCode(200);
+                    .statusCode(200)
+                    .body("shopping_list.categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
 
             // now, retrieve the list
             ShoppingList source = retrieveList(meJwtToken, listId);
@@ -1917,7 +1923,8 @@ class ShoppingListRestControllerTest {
                     .when()
                     .put(url)
                     .then()
-                    .statusCode(200);
+                    .statusCode(200)
+                    .body("shopping_list.categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
 
             // now, retrieve the list
             ShoppingList source = retrieveList(meJwtToken, listId);
@@ -1997,7 +2004,8 @@ class ShoppingListRestControllerTest {
                     .when()
                     .put(url)
                     .then()
-                    .statusCode(200);
+                    .statusCode(200)
+                    .body("shopping_list.categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
 
             // now, retrieve the list
             ShoppingList source = retrieveList(meJwtToken, listId);
@@ -2039,7 +2047,8 @@ class ShoppingListRestControllerTest {
                     .when()
                     .put(url)
                     .then()
-                    .statusCode(200);
+                    .statusCode(200)
+                    .body("shopping_list.categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
 
             // now, retrieve the list
             ShoppingList source = retrieveList(meJwtToken, listId);
