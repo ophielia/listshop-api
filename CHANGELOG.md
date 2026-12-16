@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 - CategoryType for categories in database
 - 'category_type' exposed in v2 endpoints
+- endpoint to reassign layout categories
 
 ### Fixed
 - lists generated from meal plan have unique names
