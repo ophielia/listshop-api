@@ -195,7 +195,7 @@
                         <reuseForks>true</reuseForks>
                         <forkCount>4</forkCount>
                     </configuration>
-                    <version>3.2.5</version>
+                    <version>3.7.0</version>
                 </plugin>
 
                 <plugin>
