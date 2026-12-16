@@ -27,6 +27,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -37,6 +38,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.web.context.WebApplicationContext;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -44,12 +46,15 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup;
 
@@ -78,6 +83,8 @@ class AdminTagRestControllerTest {
     @Autowired
     private TagRepository tagRepository;
     @Autowired
+    private JdbcTemplate jdbcTemplate;
+    @Autowired
     private WebApplicationContext webApplicationContext;
 
 
@@ -98,6 +105,65 @@ class AdminTagRestControllerTest {
                 authorities,
                 true,
                 null);
+    }
+
+    private ResultActions performTagOperation(String json) throws Exception {
+        return mockMvc.perform(put("/admin/tag")
+                .with(user(userDetails))
+                .contentType(contentType)
+                .content(json));
+    }
+
+    private List<Long> categoryIds(long tagId) {
+        return jdbcTemplate.queryForList(
+                "SELECT category_id FROM category_tags WHERE tag_id = ? ORDER BY category_id", Long.class, tagId);
+    }
+
+    @Test
+    void assignDefaultLayoutCategoryMovesTagsAndPreservesCustomLayout() throws Exception {
+        performTagOperation("""
+                {"tag_operation_type":"AssignDefaultLayoutCategory","tag_ids":[999999,888888],"assign_id":"6"}
+                """).andExpect(status().isOk()).andExpect(content().string(""));
+
+        Assertions.assertEquals(List.of(6L, 26751L), categoryIds(999999));
+        Assertions.assertEquals(List.of(6L), categoryIds(888888));
+    }
+
+    @Test
+    void assignDefaultLayoutCategoryRequiresCategoryAndTags() throws Exception {
+        assertInvalidAssignment(Map.of("tag_ids", List.of(999999)));
+        assertInvalidAssignment(Map.of("tag_ids", List.of(999999), "assign_id", ""));
+        assertInvalidAssignment(Map.of("tag_ids", List.of(999999), "assign_id", " "));
+        assertInvalidAssignment(Map.of("tag_ids", List.of(999999), "assign_id", "invalid"));
+        assertInvalidAssignment(Map.of("assign_id", "6"));
+        assertInvalidAssignment(Map.of("tag_ids", List.of(), "assign_id", "6"));
+        Assertions.assertEquals(List.of(5L, 26751L), categoryIds(999999));
+    }
+
+    private void assertInvalidAssignment(Map<String, Object> fields) throws Exception {
+        Map<String, Object> request = new HashMap<>(fields);
+        request.put("tag_operation_type", "AssignDefaultLayoutCategory");
+        performTagOperation(json(request)).andExpect(status().isBadRequest()).andExpect(content().string(""));
+    }
+
+    @Test
+    void assignDefaultLayoutCategoryRejectsInvalidBatchWithoutChanges() throws Exception {
+        for (String category : List.of("-1", "26751")) {
+            performTagOperation("""
+                    {"tag_operation_type":"AssignDefaultLayoutCategory","tag_ids":[999999],"assign_id":"%s"}
+                    """.formatted(category)).andExpect(status().isNotFound());
+        }
+        performTagOperation("""
+                {"tag_operation_type":"AssignDefaultLayoutCategory","tag_ids":[999999,-1],"assign_id":"6"}
+                """).andExpect(status().isNotFound());
+        Assertions.assertEquals(List.of(5L, 26751L), categoryIds(999999));
+    }
+
+    @Test
+    void markAsReviewedStillAcceptsEmptySelection() throws Exception {
+        performTagOperation("""
+                {"tag_operation_type":"MarkAsReviewed","tag_ids":[]}
+                """).andExpect(status().isOk());
     }
 
     @Test

@@ -15,5 +15,5 @@ public enum TagOperationType {
     AssignFoodCategory,
     AssignFood,
     CopyFoodFromTag,
-    AssignDefaultLayoutCategory
+    AssignLayoutCategory
 }
