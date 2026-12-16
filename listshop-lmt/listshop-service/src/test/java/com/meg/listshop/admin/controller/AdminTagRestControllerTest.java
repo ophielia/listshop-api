@@ -122,7 +122,7 @@ class AdminTagRestControllerTest {
     @Test
     void assignDefaultLayoutCategoryMovesTagsAndPreservesCustomLayout() throws Exception {
         performTagOperation("""
-                {"tag_operation_type":"AssignDefaultLayoutCategory","tag_ids":[999999,888888],"assign_id":"6"}
+                {"tag_operation_type":"AssignLayoutCategory","tag_ids":[999999,888888],"assign_id":"6"}
                 """).andExpect(status().isOk()).andExpect(content().string(""));
 
         Assertions.assertEquals(List.of(6L, 26751L), categoryIds(999999));
@@ -142,7 +142,7 @@ class AdminTagRestControllerTest {
 
     private void assertInvalidAssignment(Map<String, Object> fields) throws Exception {
         Map<String, Object> request = new HashMap<>(fields);
-        request.put("tag_operation_type", "AssignDefaultLayoutCategory");
+        request.put("tag_operation_type", "AssignLayoutCategory");
         performTagOperation(json(request)).andExpect(status().isBadRequest()).andExpect(content().string(""));
     }
 
@@ -150,11 +150,11 @@ class AdminTagRestControllerTest {
     void assignDefaultLayoutCategoryRejectsInvalidBatchWithoutChanges() throws Exception {
         for (String category : List.of("-1", "26751")) {
             performTagOperation("""
-                    {"tag_operation_type":"AssignDefaultLayoutCategory","tag_ids":[999999],"assign_id":"%s"}
+                    {"tag_operation_type":"AssignLayoutCategory","tag_ids":[999999],"assign_id":"%s"}
                     """.formatted(category)).andExpect(status().isNotFound());
         }
         performTagOperation("""
-                {"tag_operation_type":"AssignDefaultLayoutCategory","tag_ids":[999999,-1],"assign_id":"6"}
+                {"tag_operation_type":"AssignLayoutCategory","tag_ids":[999999,-1],"assign_id":"6"}
                 """).andExpect(status().isNotFound());
         Assertions.assertEquals(List.of(5L, 26751L), categoryIds(999999));
     }
