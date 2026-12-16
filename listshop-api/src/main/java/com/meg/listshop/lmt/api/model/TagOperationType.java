@@ -1,3 +1,9 @@
+/*
+ * The List Shop
+ *
+ * Copyright (c) 2026.
+ */
+
 package com.meg.listshop.lmt.api.model;
 
 public enum TagOperationType {
@@ -8,5 +14,6 @@ public enum TagOperationType {
     SetLiquid,
     AssignFoodCategory,
     AssignFood,
-    CopyFoodFromTag
+    CopyFoodFromTag,
+    AssignLayoutCategory
 }

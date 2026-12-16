@@ -43,5 +43,7 @@ public interface LayoutService {
     ListLayoutCategoryEntity getCategoryForTag(Long userId, Long tagId);
 
     LayoutDTO getDefaultLayout(Long userId);
+    
+    void assignDefaultLayoutCategoryToTags(List<Long> tagIds, Long layoutCategoryId) throws ObjectNotFoundException;
 
 }

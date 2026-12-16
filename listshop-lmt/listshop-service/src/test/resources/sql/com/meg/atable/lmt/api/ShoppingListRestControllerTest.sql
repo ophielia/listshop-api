@@ -534,8 +534,8 @@ insert into list_layout (layout_id, name, user_id, is_default)
 values (nextval('list_layout_sequence'), 'Special', 20, true);
 
 -- new category for default user layout
-insert into list_category (category_id, name, layout_id, display_order, is_default)
-select nextval('list_layout_category_sequence'), 'Special' as name, layout_id, 20, false
+insert into list_category (category_id, name, layout_id, display_order, is_default, category_type)
+select nextval('list_layout_category_sequence'), 'Special' as name, layout_id, 20, false, 'DRINKS'
 from list_layout
 where user_id = 20
   and is_default = true;

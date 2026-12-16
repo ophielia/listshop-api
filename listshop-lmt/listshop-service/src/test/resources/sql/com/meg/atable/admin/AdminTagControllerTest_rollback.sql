@@ -1,3 +1,13 @@
+/*
+ * The List Shop
+ *
+ * Copyright (c) 2026.
+ */
+
+DELETE FROM category_tags WHERE tag_id IN (999999, 888888);
+DELETE FROM list_category WHERE category_id = 26751;
+DELETE FROM list_layout WHERE layout_id = 26750;
+
 --- new user, and single list
 delete
 from users

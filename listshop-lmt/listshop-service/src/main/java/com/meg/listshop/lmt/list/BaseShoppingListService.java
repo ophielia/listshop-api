@@ -424,8 +424,8 @@ public abstract class BaseShoppingListService  {
 
     
     public ShoppingListEntity generateListFromMealPlan(Long userId, Long mealPlanId, String listName, boolean addStarter) throws ShoppingListException, ItemProcessingException {
-        String newListName = listName == null ? defaultShoppingListName : listName;
-
+        String requestedListName = listName == null ? defaultShoppingListName : listName;
+        String newListName = ensureListNameIsUnique(userId, requestedListName);
         // get the mealplan
         MealPlanEntity mealPlan = mealPlanService.getMealPlanForUserById(userId, mealPlanId);
 

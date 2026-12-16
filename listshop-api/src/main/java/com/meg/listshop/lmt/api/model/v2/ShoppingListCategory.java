@@ -24,6 +24,9 @@ public class ShoppingListCategory {
     @JsonProperty("display_order")
     int displayOrder;
 
+    @JsonProperty("category_type")
+    private String categoryType;
+
     @JsonProperty("items")
     private List<ShoppingListItem> items;
 
@@ -31,11 +34,17 @@ public class ShoppingListCategory {
         // empty constructor for Jackson
     }
 
-    public ShoppingListCategory(String categoryId, String name, int displayOrder, List<ShoppingListItem> items) {
+    public ShoppingListCategory(String categoryId, String name, int displayOrder, String categoryType,
+                                List<ShoppingListItem> items) {
         this.categoryId = categoryId;
         this.displayOrder = displayOrder;
         this.items = items;
         this.name = name;
+        this.categoryType = categoryType;
+    }
+
+    public String getCategoryType() {
+        return categoryType;
     }
 
     public String getName() {

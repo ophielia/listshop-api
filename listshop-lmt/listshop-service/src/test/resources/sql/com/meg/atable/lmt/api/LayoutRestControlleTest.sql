@@ -35,8 +35,8 @@ insert into list_layout (layout_id, name, user_id, is_default)
 values (999, 'Special Layout', 99999, true);
 
 
-insert into list_category (category_id, name, layout_id, display_order, is_default)
-values (999901, 'Special Category', 999, 20, false);
+insert into list_category (category_id, name, layout_id, display_order, is_default, category_type)
+values (999901, 'Special Category', 999, 20, false, 'UNSPECIFIED');
 
 INSERT INTO tag (tag_id, description, name, tag_type, tag_type_default, is_verified,
                  power)
@@ -64,8 +64,8 @@ insert into list_layout (layout_id, name, user_id, is_default)
 values (998, 'Everyday Layout', 99999, false);
 
 
-insert into list_category (category_id, name, layout_id, display_order, is_default)
-values (998901, 'Forbidden Area', 998, 20, false);
+insert into list_category (category_id, name, layout_id, display_order, is_default, category_type)
+values (998901, 'Forbidden Area', 998, 20, false , 'UNSPECIFIED');
 
 INSERT INTO category_tags (category_id, tag_id)
 VALUES (998901, 9991234);
@@ -74,11 +74,15 @@ VALUES (998901, 9991235);
 INSERT INTO category_tags (category_id, tag_id)
 VALUES (998901, 9991236);
 
+
+
 /*
  * The List Shop
  *
  * Copyright (c) 2026.
  */
+
+
 
 /* tags for automatic assignment */
 INSERT INTO tag (tag_id, description, name, tag_type, tag_type_default, is_verified,
@@ -100,8 +104,8 @@ values (1000123, 1000123, 388),
 -- dads tag assignments
 insert into list_layout (layout_id, name, user_id, is_default)
 values (1000128, 'Dads Special Layout', 34, true);
-insert into list_category (category_id, name, layout_id, display_order, is_default)
-values (1000128, 'Dads Special Category', 1000128, 20, false);
+insert into list_category (category_id, name, layout_id, display_order, is_default, category_type)
+values (1000128, 'Dads Special Category', 1000128, 20, false,'UNSPECIFIED');
 insert into category_tags (category_id, tag_id) VALUES
     (1000128,1000128),
     (1000128,81);

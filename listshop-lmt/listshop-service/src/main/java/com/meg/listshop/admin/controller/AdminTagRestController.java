@@ -72,6 +72,9 @@ public class AdminTagRestController implements AdminTagRestControllerApi {
         }
         List<Long> tagIds = input.getTagIds();
         if (tagIds == null || tagIds.isEmpty()) {
+            if (TagOperationType.AssignLayoutCategory.name().equals(input.getTagOperationType())) {
+                return ResponseEntity.badRequest().build();
+            }
             return ResponseEntity.ok().build();
         }
         TagOperationType operationType = TagOperationType.valueOf(input.getTagOperationType());
@@ -97,6 +100,15 @@ public class AdminTagRestController implements AdminTagRestControllerApi {
             case SetLiquid:
                 Boolean isLiquid = input.getIsLiquid();
                 tagService.addOrUpdateLiquidPropertyForTagList(tagIds, isLiquid);
+                break;
+            case AssignLayoutCategory:
+                Long layoutCategoryId;
+                try {
+                    layoutCategoryId = Long.valueOf(input.getAssignId());
+                } catch (NumberFormatException e) {
+                    return ResponseEntity.badRequest().build();
+                }
+                layoutService.assignDefaultLayoutCategoryToTags(tagIds, layoutCategoryId);
                 break;
             case AssignFoodCategory:
                 String toAssignString = input.getAssignId();

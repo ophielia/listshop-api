@@ -113,6 +113,49 @@ public class BaseLayoutServiceImpl {
         toAssign.forEach(c -> c.addTag(tagToAssign));
     }
 
+    public void assignDefaultLayoutCategoryToTags(List<Long> tagIds, Long layoutCategoryId) throws ObjectNotFoundException {
+        // load standard layout
+        ListLayoutEntity standardLayout = listLayoutRepository.getStandardLayout();
+        if (standardLayout == null) {
+            throw new ObjectNotFoundException("Standard layout not found.");
+        }
+        Long standardLayoutId = standardLayout.getId();
+
+        // load category
+        ListLayoutCategoryEntity targetCategory = categoryRepository.findById(layoutCategoryId)
+                .orElseThrow(() -> new ObjectNotFoundException("Layout category not found for id [" + layoutCategoryId + "]"));
+
+        // validate category belongs to standard layout
+        if (!Objects.equals(targetCategory.getLayoutId(), standardLayoutId)) {
+            throw new ObjectNotFoundException("Layout category [" + layoutCategoryId + "] does not belong to standard layout.");
+        }
+
+        // load tags
+        Set<Long> tagIdSet = new HashSet<>(tagIds);
+        List<TagEntity> tags = tagRepository.getTagsForIdList(tagIdSet);
+
+        // validate all tags found
+        if (tags.size() < tagIdSet.size()) {
+            Set<Long> foundIds = tags.stream().map(TagEntity::getId).collect(Collectors.toSet());
+            List<Long> missingIds = tagIds.stream().filter(id -> !foundIds.contains(id)).collect(Collectors.toList());
+            throw new ObjectNotFoundException("Tags not found for ids " + missingIds);
+        }
+
+        // process tags
+        for (TagEntity tag : tags) {
+            // remove from any existing categories in standard layout
+            List<ListLayoutCategoryEntity> toRemove = tag.getCategories().stream()
+                    .filter(c -> Objects.equals(c.getLayoutId(), standardLayoutId))
+                    .collect(Collectors.toList());
+            toRemove.forEach(c -> c.removeTag(tag));
+
+            // add to target category
+            targetCategory.addTag(tag);
+        }
+
+        categoryRepository.save(targetCategory);
+    }
+
     public List<ListLayoutCategoryEntity> getUserCategories(String userName) {
         // NO-IMPL
         throw new UnsupportedOperationException("Method not implemented");
@@ -195,6 +238,7 @@ public class BaseLayoutServiceImpl {
         category.setName(categoryTemplate.getName());
         category.setDisplayOrder(categoryTemplate.getDisplayOrder());
         category.setLinkedCategoryId(categoryTemplate.getId());
+        category.setCategoryType(categoryTemplate.getCategoryType());
         ListLayoutCategoryEntity savedCategory = categoryRepository.save(category);
         layout.addCategory(savedCategory);
         return savedCategory;

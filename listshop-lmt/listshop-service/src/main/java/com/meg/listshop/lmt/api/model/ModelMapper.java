@@ -397,7 +397,7 @@ public class ModelMapper {
         Category returnval = new Category(cat.getId())
                 .name(cat.getName())
                 .displayOrder(cat.getDisplayOrder())
-                .categoryType(CategoryType.Standard.name());
+                .categoryType(CategoryRole.Standard.name());
 
         if (includeTags) {
             returnval = returnval.tags(toModel(cat.getTags()));

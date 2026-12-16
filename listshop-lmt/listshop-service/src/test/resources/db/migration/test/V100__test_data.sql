@@ -84,14 +84,14 @@ COPY public.list_layout (layout_id, name, user_id, is_default) FROM stdin;
 -- Data for Name: list_category; Type: TABLE DATA; Schema: public; Owner: listshopstarter
 --
 
-COPY public.list_category (category_id, name, layout_id, display_order, is_default) FROM stdin;
-5	Meat	5	5	\N
-6	Produce	5	6	\N
-7	Dairy	5	7	\N
-8	Dry	5	8	\N
-9	Other	5	9	\N
-10	Frozen	5	10	\N
-1041	Not (yet) categorized	5	999	t
+COPY public.list_category (category_id, name, layout_id, display_order, is_default, category_type) FROM stdin;
+5	Meat	5	5	\N	MEAT
+6	Produce	5	6	\N	PRODUCE
+7	Dairy	5	7	\N	DAIRY
+8	Dry	5	8	\N	DRY
+9	Other	5	9	\N	OTHER
+10	Frozen	5	10	\N	FROZEN
+1041	Not (yet) categorized	5	999	t	UNSPECIFIED
 \.
 
 

@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0]  - December 2026
+### Changed
+- Upgrade to SpringBoot 4.2.0
+
+### Added
+- CategoryType for categories in database
+- 'category_type' exposed in v2 endpoints
+- endpoint to reassign layout categories
+
+### Fixed
+- lists generated from meal plan have unique names
+
 ## [1.22.1]  - November 2026
 ### Fixed
 - list generation error

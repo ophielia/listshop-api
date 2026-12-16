@@ -20,7 +20,7 @@ import java.util.Set;
  * Created by margaretmartin on 09/11/2017.
  */
 public interface ListLayoutCategoryRepository extends JpaRepository<ListLayoutCategoryEntity, Long> {
-    @Query(value = "select c.category_id, c.name, c.layout_id, c.display_order, c.is_default, c.linked_category_id" +
+    @Query(value = "select c.category_id, c.name, c.layout_id, c.display_order, c.is_default, c.linked_category_id, c.category_type" +
             " from list_category c " +
             "join list_layout l on l.layout_id = c.layout_id " +
             "join category_tags ct on c.category_id = ct.category_id " +
@@ -28,7 +28,7 @@ public interface ListLayoutCategoryRepository extends JpaRepository<ListLayoutCa
             "and l.user_id is null", nativeQuery = true)
     ListLayoutCategoryEntity getStandardCategoryForTag(@Param("tagId") Long tagId);
 
-    @Query(value = "select c.category_id, c.name, c.is_default, c.display_order, c.linked_category_id" +
+    @Query(value = "select c.category_id, c.name, c.is_default, c.display_order, c.linked_category_id, c.category_type" +
             " from list_category c " +
             "join list_layout l on l.layout_id = c.layout_id " +
             "and l.layout_id = :layoutId", nativeQuery = true)

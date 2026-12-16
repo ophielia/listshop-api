@@ -1,3 +1,9 @@
+/*
+ * The List Shop
+ *
+ * Copyright (c) 2026.
+ */
+
 --- new user, and single list
 delete
 from users
@@ -113,4 +119,7 @@ update tag set conversion_id = 99001 where tag_id = 9991029;
 update tag set conversion_id = 225744 where tag_id = 666666;
 update tag set is_liquid = false where tag_id = 9991029;
 
-
+INSERT INTO list_layout (layout_id, name, user_id, is_default) VALUES (26750, 'Custom', 101010, false);
+INSERT INTO list_category (category_id, name, layout_id, display_order, category_type)
+VALUES (26751, 'Custom category', 26750, 1, 'OTHER');
+INSERT INTO category_tags (category_id, tag_id) VALUES (5, 999999), (26751, 999999), (6, 888888);

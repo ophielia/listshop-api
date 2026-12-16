@@ -6,6 +6,7 @@
 
 package com.meg.listshop.lmt.data.entity;
 
+import com.meg.listshop.common.CategoryType;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -70,6 +71,10 @@ public class ListLayoutCategoryEntity {
     private Boolean isDefault;
     @Column(name = "linked_category_id")
     private Long linkedCategoryId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "category_type")
+    private CategoryType categoryType = CategoryType.PRODUCE;
 
     public ListLayoutCategoryEntity(Long categoryId) {
         this.categoryId = categoryId;
@@ -138,6 +143,14 @@ public class ListLayoutCategoryEntity {
 
     public void setLinkedCategoryId(Long linkedCategoryId) {
         this.linkedCategoryId = linkedCategoryId;
+    }
+
+    public CategoryType getCategoryType() {
+        return categoryType;
+    }
+
+    public void setCategoryType(CategoryType categoryType) {
+        this.categoryType = categoryType;
     }
 
     public void addTag(TagEntity tag) {

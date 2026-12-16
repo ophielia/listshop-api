@@ -6,7 +6,7 @@
 
 package com.meg.listshop.lmt.api.v2;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.meg.listshop.Application;
 import com.meg.listshop.common.DateUtils;
 import com.meg.listshop.common.RoundingUtils;
@@ -34,7 +34,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.io.Resource;
-import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -91,11 +90,6 @@ class ShoppingListRestControllerTest {
         RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
     }
 
-    @Autowired
-    void setConverters(HttpMessageConverter<?>[] converters) {
-        Assertions.assertNotNull("the JSON message converter must not be null");
-    }
-
     @BeforeEach
     void setup() {
         jwtToken = TestConstants.USER_1_TOKEN;
@@ -113,6 +107,9 @@ class ShoppingListRestControllerTest {
         Long standardLayoutListId = 90909090L;
 
         ShoppingList standardLayoutList = retrieveList(dadStarterJwtToken, standardLayoutListId);
+        Assertions.assertEquals("DRY", standardLayoutList.getCategories().stream()
+                .filter(category -> "Dry".equals(category.getName()))
+                .findFirst().orElseThrow().getCategoryType());
         Map<String, ShoppingListItem> standardResultMap = standardLayoutList.getCategories().stream()
                 .flatMap(c -> c.getItems().stream())
                 .collect(Collectors.toMap(item -> item.getTag().getTagId(), Function.identity()));
@@ -131,11 +128,11 @@ class ShoppingListRestControllerTest {
         Assertions.assertNotEquals(standardLayoutList.getCategories().size(), customLayoutList.getCategories().size(), "category count should not be equal.");
         // custom
         Assertions.assertEquals(3, customLayoutList.getCategories().size(), "custom should have 3 categories");
-        Optional<ShoppingListCategory> specialCategory = customLayoutList.getCategories().stream()
-                .filter(c -> c.getName().equals("Special")).findFirst();
-        Assertions.assertTrue(specialCategory.isPresent(), "on category should be called 'Special'");
-        Assertions.assertEquals(1, specialCategory.get().getItems().size(), "special contains one item");
-        ShoppingListItem tomatoes = specialCategory.get().getItems().get(0);
+        ShoppingListCategory specialCategory = customLayoutList.getCategories().stream()
+                .filter(c -> c.getName().equals("Special")).findFirst().orElseThrow();
+        Assertions.assertEquals("DRINKS", specialCategory.getCategoryType());
+        Assertions.assertEquals(1, specialCategory.getItems().size(), "special contains one item");
+        ShoppingListItem tomatoes = specialCategory.getItems().get(0);
         Assertions.assertEquals("tomatoes", tomatoes.getTag().getName(), "tomatoes are tomatoes");
     }
 
@@ -1145,6 +1142,7 @@ class ShoppingListRestControllerTest {
                 .get("/v2/shoppinglist/" + listId)
                 .then()
                 .statusCode(200)
+                .body("categories.category_type", Matchers.everyItem(Matchers.notNullValue()))
                 .extract()
                 .as(ShoppingList.class);
         return shoppingList;
@@ -1571,9 +1569,10 @@ class ShoppingListRestControllerTest {
                     .when()
                     .get("/v2/shoppinglist/mostrecent")
                     .then()
+                    .body("categories.find { it.name == 'Produce' }.category_type", Matchers.equalTo("PRODUCE"))
                     .statusCode(200)
                     .contentType(ContentType.JSON)
-                    .body("list_id", Matchers.isA(String.class))
+                    .body("list_id", Matchers.equalTo(testId.toString()))
                     .extract()
                     .as(ShoppingList.class);
 
@@ -1599,7 +1598,10 @@ class ShoppingListRestControllerTest {
                     .statusCode(200)
                     .contentType(ContentType.JSON)
                     .body("list_id", Matchers.isA(String.class))
-                    .body("list_id", Matchers.equalTo(String.valueOf(testId)));
+                    .body("list_id", Matchers.equalTo(String.valueOf(testId)))
+                    .body("categories", Matchers.hasSize(Matchers.greaterThan(0)))
+                    .body("categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
+
         }
 
         @Test
@@ -1627,6 +1629,7 @@ class ShoppingListRestControllerTest {
                     .body("list_id", Matchers.equalTo(String.valueOf(testId)))
                     .body("categories", Matchers.hasSize(2))
                     .body("categories.name", Matchers.hasItems("Produce"))
+                    .body("categories.find { it.name == 'Produce' }.category_type", Matchers.equalTo("PRODUCE"))
                     .body("categories[0].items", Matchers.hasSize(5))
                     .body("categories[0].items[0].tag.tag_id", Matchers.equalTo("500"))
                     .body("categories[0].items[0].tag.name", Matchers.equalTo("tag1"))
@@ -1831,7 +1834,8 @@ class ShoppingListRestControllerTest {
                     .when()
                     .put(url)
                     .then()
-                    .statusCode(200);
+                    .statusCode(200)
+                    .body("shopping_list.categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
 
             // now, retrieve the list
             ShoppingList source = retrieveList(meJwtToken, listId);
@@ -1919,7 +1923,8 @@ class ShoppingListRestControllerTest {
                     .when()
                     .put(url)
                     .then()
-                    .statusCode(200);
+                    .statusCode(200)
+                    .body("shopping_list.categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
 
             // now, retrieve the list
             ShoppingList source = retrieveList(meJwtToken, listId);
@@ -1999,7 +2004,8 @@ class ShoppingListRestControllerTest {
                     .when()
                     .put(url)
                     .then()
-                    .statusCode(200);
+                    .statusCode(200)
+                    .body("shopping_list.categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
 
             // now, retrieve the list
             ShoppingList source = retrieveList(meJwtToken, listId);
@@ -2041,7 +2047,8 @@ class ShoppingListRestControllerTest {
                     .when()
                     .put(url)
                     .then()
-                    .statusCode(200);
+                    .statusCode(200)
+                    .body("shopping_list.categories.category_type", Matchers.everyItem(Matchers.notNullValue()));
 
             // now, retrieve the list
             ShoppingList source = retrieveList(meJwtToken, listId);

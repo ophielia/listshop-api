@@ -11,17 +11,16 @@
 
     <groupId>com.meg.listshop</groupId>
     <artifactId>listshop-data</artifactId>
-    <version>1.21.1</version>
+    <version>1.23.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>listshop-data</name>
     <description>api for the list shop</description>
 
-
     <parent>
         <groupId>com.meg.listshop</groupId>
         <artifactId>listshop-lmt</artifactId>
-        <version>1.21.1</version>
+        <version>1.23.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -73,7 +72,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -97,11 +96,6 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.springframework.mobile</groupId>
-            <artifactId>spring-mobile-starter</artifactId>
-            <version>2.0.0.M2</version>
-        </dependency>
-        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
             <scope>runtime</scope>
@@ -111,15 +105,8 @@
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-registry-prometheus</artifactId>
-            <version>1.11.1</version>
+            <version>1.18.0</version>
         </dependency>
-
-        <!-- tsid, vlad -->
-        <dependency>
-            <groupId>io.hypersistence</groupId>
-            <artifactId>hypersistence-utils-hibernate-63</artifactId>
-        </dependency>
-
 
         <!-- testcontainers -->
         <dependency>
@@ -131,25 +118,12 @@
             <artifactId>jna</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- swagger dependencies -->
-        <dependency>
-            <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-ui</artifactId>
-        </dependency>
 
         <!-- https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
         </dependency>
-
-        <!-- flyway -->
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-core</artifactId>
-        </dependency>
-
-
 
         <!-- haiku for auto names -->
         <dependency>
@@ -163,14 +137,12 @@
             <artifactId>commons-beanutils</artifactId>
         </dependency>
 
-
         <!-- https://mvnrepository.com/artifact/com.google.guava/guava -->
         <!-- for enums -->
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
         </dependency>
-
 
         <!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
         <dependency>
@@ -206,7 +178,7 @@
         <dependency>
             <groupId>com.meg.listshop</groupId>
             <artifactId>conversion-data</artifactId>
-            <version>1.21.1</version>
+            <version>1.23.0-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
 

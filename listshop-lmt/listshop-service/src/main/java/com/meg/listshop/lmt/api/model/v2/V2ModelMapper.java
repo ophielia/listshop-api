@@ -6,6 +6,7 @@
 
 package com.meg.listshop.lmt.api.model.v2;
 
+import com.meg.listshop.common.CategoryType;
 import com.meg.listshop.common.FractionUtils;
 import com.meg.listshop.lmt.api.model.FractionType;
 import com.meg.listshop.lmt.api.model.Suggestion;
@@ -210,9 +211,11 @@ public class V2ModelMapper {
 
     private static ShoppingListCategory toModel(CategoryDTO categoryDTO, Map<Long, String> unitMap) {
         List<ShoppingListItem> listCategories = toItemList(categoryDTO.getItems(), unitMap);
+        String categoryType = categoryDTO.getCategoryType() != null ? categoryDTO.getCategoryType().name() : CategoryType.UNSPECIFIED.name();
         return new ShoppingListCategory(String.valueOf(categoryDTO.getCategoryId()),
                 categoryDTO.getName(),
                 categoryDTO.getDisplayOrder(),
+                categoryType,
                 listCategories);
     }
 
