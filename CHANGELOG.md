@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.23.0]  - December 2026
+## [2.0.0]  - December 2026
 ### Changed
 - Upgrade to SpringBoot 4.2.0
 
