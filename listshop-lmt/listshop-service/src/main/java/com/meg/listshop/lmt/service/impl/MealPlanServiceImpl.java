@@ -1,3 +1,9 @@
+/*
+ * The List Shop
+ *
+ * Copyright (c) 2026.
+ */
+
 package com.meg.listshop.lmt.service.impl;
 
 import com.meg.listshop.auth.data.entity.UserEntity;
@@ -16,7 +22,6 @@ import com.meg.listshop.lmt.service.proposal.ProposalService;
 import com.meg.listshop.lmt.service.tag.TagService;
 import io.jsonwebtoken.lang.Collections;
 import me.atrox.haikunator.Haikunator;
-import me.atrox.haikunator.HaikunatorBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,6 +55,7 @@ public class MealPlanServiceImpl implements MealPlanService {
 
 
     private TagService tagService;
+    private Haikunator randomNameBuilder;
 
     @Autowired
     public MealPlanServiceImpl(UserService userService,
@@ -64,6 +70,9 @@ public class MealPlanServiceImpl implements MealPlanService {
         this.dishService = dishService;
         this.targetProposalService = targetProposalService;
         this.tagService = tagService;
+        this.randomNameBuilder = new Haikunator()
+                .setDelimiter(" ")
+                .setTokenLength(0);
     }
 
     public List<MealPlanEntity> getMealPlansForUserName(String username) {
@@ -79,8 +88,7 @@ public class MealPlanServiceImpl implements MealPlanService {
 
         // check name - if null or empty, autoname
         if (mealPlanEntity.getName() == null || mealPlanEntity.getName().isEmpty()) {
-            Haikunator haikunator = new HaikunatorBuilder().setTokenLength(0).setDelimiter(" ").build();
-            String mealPlanName = haikunator.haikunate();
+            String mealPlanName = this.randomNameBuilder.haikunate();
             mealPlanEntity.setName(mealPlanName);
         }
         // createMealPlan with repository and return
@@ -92,8 +100,7 @@ public class MealPlanServiceImpl implements MealPlanService {
     public MealPlanEntity createMealPlan(Long userId, MealPlanEntity mealPlanEntity) {
         // check name - if null or empty, autoname
         if (mealPlanEntity.getName() == null || mealPlanEntity.getName().isEmpty()) {
-            Haikunator haikunator = new HaikunatorBuilder().setTokenLength(0).setDelimiter(" ").build();
-            String mealPlanName = haikunator.haikunate();
+            String mealPlanName = this.randomNameBuilder.haikunate();
             mealPlanEntity.setName(mealPlanName);
         }
         // createMealPlan with repository and return
